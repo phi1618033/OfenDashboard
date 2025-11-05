@@ -1,0 +1,10 @@
+# Do NOT copy local dependencies
+node_modules
+
+# Do NOT copy secrets into the image!
+.env
+
+# Ignore git and npm logs
+.git
+.gitignore
+npm-debug.log
