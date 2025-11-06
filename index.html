@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real-time Dashboard</title>
+  <title>Makerspace Ofen Dashboard</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -61,7 +61,7 @@
 </head>
 <body>
 
-  <h1>Ofen Dashboard</h1>
+  <h1>Makerspace Ofen Dashboard</h1>
   <div id="status">Connecting...</div>
   <div id="devices-container">
     <!-- Device cards will be inserted here by JavaScript -->
@@ -76,7 +76,10 @@
     function connect() {
       // Connect to the WebSocket server
       // Use 'wss://' if you were on a secure 'https://' site
-      ws = new WebSocket(`ws://${host}`);
+      if (window.location.protocol == "https:")
+        ws = new WebSocket(`wss://${host}`);
+      else
+        ws = new WebSocket(`ws://${host}`);
 
       ws.onopen = () => {
         console.log('WebSocket connection established');
@@ -116,11 +119,17 @@
                 <span class="data-grid-label">Soll Wert:</span>
                 <span class="data-grid-value">${device.setpoint} °C</span>
 
-                <span class="data-grid-label">Segment:</span>
+                <span class="data-grid-label">Segment Modus:</span>
                 <span class="data-grid-value">${device.segmentMode}</span>
+
+                <span class="data-grid-label">Segment Name:</span>
+                <span class="data-grid-value">${device.segmentName}</span>
                 
                 <span class="data-grid-label">Programm #:</span>
                 <span class="data-grid-value">${device.progNumber}</span>
+
+                <span class="data-grid-label">Programm Name:</span>
+                <span class="data-grid-value">${device.programName}</span>
 
                 <span class="data-grid-label">Segment #:</span>
                 <span class="data-grid-value">${device.segNumber}</span>
